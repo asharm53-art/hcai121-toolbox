@@ -11,7 +11,7 @@ METRICS = {
     "Volume": "cup"
 }
 
-def reset_on_metric_change():
+def reset_form():
     selected_metric = st.session_state["metric_type"]
     new_start_unit = METRICS[selected_metric]
     st.session_state["starting_value"] = 1.0
@@ -33,7 +33,7 @@ metric_type = st.selectbox(
     "Metric Type",
     list(METRICS),
     key="metric_type",
-    on_change=reset_on_metric_change,
+    on_change=reset_form,
 )
 
 starting_unit_choice = METRICS[metric_type]
@@ -59,3 +59,5 @@ st.number_input(
     format="%0.4f",
     on_change=sync_from_output,
 )
+
+st.button("Reset", on_click=reset_form)
